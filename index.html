@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Proyecto académico de sitio web para Banco XX">
+  <title>Banco XX | Tu banco, tu futuro</title>
+  <style>
+    :root{--verde:#08784f;--verde2:#075c3e;--menta:#eaf5ef;--texto:#20332b;--gris:#64736b;--blanco:#fff;--borde:#dce8e1;--sombra:0 12px 35px rgba(9,65,43,.09)}
+    *{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth;scroll-padding-top:90px}
+    body{font-family:Arial,Helvetica,sans-serif;color:var(--texto);line-height:1.6;background:#f8fbf9}
+    a{text-decoration:none;color:inherit}
+    .topbar{background:var(--verde2);color:white;padding:8px 6%;font-size:13px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+    header{background:white;position:sticky;top:0;z-index:10;box-shadow:0 3px 15px #173b2b12}
+    .navwrap{max-width:1200px;margin:auto;padding:15px 24px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+    .logo{font-size:25px;font-weight:800;color:var(--verde);letter-spacing:.5px;white-space:nowrap}
+    .logo span{display:block;font-size:9px;letter-spacing:3px;color:var(--gris);font-weight:600;margin-top:-5px}
+    nav{display:flex;align-items:center;gap:5px}
+    nav a{font-size:14px;font-weight:700;padding:10px 12px;border-radius:7px;transition:.2s}
+    nav a:hover,nav a:focus{background:var(--menta);color:var(--verde)}
+    .login{background:var(--verde);color:white!important;padding:11px 17px!important}
+    .login:hover{background:var(--verde2)!important}
+    .menu-btn{display:none;border:0;background:var(--menta);color:var(--verde);font-size:23px;padding:5px 12px;border-radius:6px;cursor:pointer}
+    .hero{background:linear-gradient(110deg,rgba(4,67,44,.94),rgba(7,120,79,.78)),radial-gradient(circle at 85% 30%,#8ac5a5,transparent 35%);color:white;padding:82px 24px}
+    .hero-inner{max-width:1120px;margin:auto;display:grid;grid-template-columns:1.3fr .7fr;align-items:center;gap:35px}
+    .eyebrow{font-size:13px;text-transform:uppercase;letter-spacing:2px;color:#c7ead7;font-weight:bold}
+    h1{font-size:clamp(34px,5vw,56px);line-height:1.12;margin:13px 0 18px;max-width:680px}
+    .hero p{font-size:17px;max-width:610px;color:#e7f4ed}
+    .actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+    .btn{display:inline-block;border:0;border-radius:7px;padding:13px 20px;font-weight:700;cursor:pointer;font-size:14px}
+    .btn-light{background:white;color:var(--verde2)}.btn-outline{border:1px solid #d8eee2;color:white;background:transparent}
+    .hero-card{background:#ffffff18;border:1px solid #ffffff45;border-radius:18px;padding:28px;backdrop-filter:blur(4px)}
+    .hero-card .symbol{font-size:42px}.hero-card h2{font-size:21px;margin:8px 0}.hero-card p{font-size:14px}
+    .container{max-width:1120px;margin:auto;padding:65px 24px}
+    .section-title{text-align:center;margin-bottom:34px}.section-title small{color:var(--verde);font-weight:800;text-transform:uppercase;letter-spacing:1.5px}.section-title h2{font-size:32px;margin:7px 0}.section-title p{color:var(--gris);max-width:650px;margin:auto}
+    .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+    .card{background:white;border:1px solid var(--borde);border-radius:13px;padding:25px;box-shadow:var(--sombra)}
+    .card .icon{width:48px;height:48px;border-radius:12px;background:var(--menta);display:grid;place-items:center;color:var(--verde);font-size:24px;margin-bottom:15px}
+    .card h3{font-size:19px;margin-bottom:8px}.card p{color:var(--gris);font-size:14px}.card a{display:inline-block;color:var(--verde);font-weight:700;font-size:13px;margin-top:15px}
+    .about{background:var(--menta)}.about-grid{max-width:1120px;margin:auto;padding:60px 24px;display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+    .about h2{font-size:32px;line-height:1.2;margin:10px 0 15px}.about p{color:#52675c}.values{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:22px}.value{background:white;padding:13px;border-radius:8px;font-weight:700;color:var(--verde2)}
+    .feature{background:white;border-radius:16px;padding:30px;box-shadow:var(--sombra)}.feature h3{margin-bottom:10px}.feature li{margin:9px 0 9px 20px;color:var(--gris)}
+    .services{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}.service{display:flex;gap:16px;background:white;border:1px solid var(--borde);border-radius:12px;padding:22px}.service .icon{font-size:25px;color:var(--verde)}.service h3{font-size:17px}.service p{font-size:14px;color:var(--gris)}
+    .online{background:linear-gradient(120deg,#064a34,#08784f);color:white;border-radius:18px;padding:38px;display:grid;grid-template-columns:1.2fr .8fr;gap:30px;align-items:center}.online p{color:#d9eee3;margin:10px 0 20px}.loginbox{background:white;color:var(--texto);padding:22px;border-radius:12px}.loginbox label{display:block;font-size:13px;font-weight:bold;margin:8px 0 4px}.loginbox input{width:100%;padding:11px;border:1px solid var(--borde);border-radius:6px}.loginbox button{width:100%;margin-top:14px;background:var(--verde);color:white}
+    .contact{background:var(--menta)}.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:25px}.contact-info,.contact-form{background:white;padding:25px;border-radius:12px}.contact-info p{margin:12px 0;color:var(--gris)}.contact-form label{display:block;font-weight:bold;font-size:13px;margin:10px 0 4px}.contact-form input,.contact-form textarea{width:100%;padding:11px;border:1px solid var(--borde);border-radius:6px;font:inherit}.contact-form textarea{min-height:100px;resize:vertical}
+    footer{background:#073d2c;color:#dcebe3;padding:35px 24px}.footer-inner{max-width:1120px;margin:auto;display:flex;justify-content:space-between;gap:25px;flex-wrap:wrap}.footer-inner p{font-size:13px;color:#b9d1c4}
+    .notice{font-size:12px;color:#68776f;margin-top:12px}
+    @media(max-width:850px){.menu-btn{display:block}nav{display:none;position:absolute;top:100%;left:0;right:0;background:white;padding:12px 20px 20px;box-shadow:var(--sombra);flex-direction:column;align-items:stretch}nav.open{display:flex}nav a{padding:12px}.hero-inner,.about-grid,.online,.contact-grid{grid-template-columns:1fr}.hero-card{max-width:500px}.cards{grid-template-columns:repeat(2,1fr)}}
+    @media(max-width:560px){.topbar{justify-content:center}.cards,.services{grid-template-columns:1fr}.container{padding:48px 18px}.hero{padding:58px 18px}.about-grid{padding:48px 18px}.values{grid-template-columns:1fr 1fr}.online{padding:25px}.section-title h2{font-size:27px}}
+  </style>
+</head>
+<body>
+  <div class="topbar"><span>Atención al cliente: (809) 555-0100</span><span>Horario: lunes a viernes, 8:00 a. m. – 5:00 p. m.</span></div>
+  <header>
+    <div class="navwrap">
+      <a class="logo" href="#inicio">BANCO XX<span>TU BANCO, TU FUTURO</span></a>
+      <button class="menu-btn" id="menuBtn" aria-label="Abrir menú" aria-expanded="false">☰</button>
+      <nav id="menu">
+        <a href="#inicio">Inicio</a><a href="#nosotros">Nosotros</a><a href="#productos">Productos</a><a href="#servicios">Servicios</a><a href="#banca">Banca en línea</a><a href="#contacto">Contacto</a><a class="login" href="#banca">Acceder</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="inicio"><div class="hero-inner">
+      <div><div class="eyebrow">Soluciones para cada etapa de tu vida</div><h1>Construimos contigo un mejor futuro financiero.</h1><p>En Banco XX te ofrecemos herramientas sencillas para administrar tu dinero, ahorrar y hacer realidad tus proyectos. Estamos aquí para acompañarte.</p><div class="actions"><a class="btn btn-light" href="#productos">Conoce nuestros productos</a><a class="btn btn-outline" href="#contacto">Solicita información</a></div></div>
+      <div class="hero-card"><div class="symbol">✦</div><h2>Tu tranquilidad es nuestra prioridad</h2><p>Encuentra opciones financieras pensadas para tus metas personales, familiares y de negocio.</p></div>
+    </div></section>
+
+    <section class="container" id="productos"><div class="section-title"><small>Nuestros productos</small><h2>Opciones para crecer</h2><p>Conoce algunas alternativas que Banco XX pone a tu disposición. Los productos mostrados son ejemplos académicos.</p></div>
+      <div class="cards">
+        <article class="card"><div class="icon">▣</div><h3>Cuentas de ahorro</h3><p>Organiza tu dinero y crea el hábito de ahorrar para tus objetivos a corto y largo plazo.</p><a href="#contacto">Solicitar información →</a></article>
+        <article class="card"><div class="icon">▤</div><h3>Cuentas corrientes</h3><p>Administra tus ingresos y pagos cotidianos con una cuenta diseñada para facilitar tus operaciones.</p><a href="#contacto">Conocer requisitos →</a></article>
+        <article class="card"><div class="icon">▧</div><h3>Tarjetas</h3><p>Realiza compras y gestiona tus gastos con opciones de tarjetas para diferentes necesidades.</p><a href="#contacto">Ver opciones →</a></article>
+        <article class="card"><div class="icon">⌂</div><h3>Préstamos personales</h3><p>Evalúa alternativas de financiamiento para proyectos, educación, mejoras del hogar y otros planes.</p><a href="#contacto">Consultar →</a></article>
+        <article class="card"><div class="icon">⌁</div><h3>Préstamos hipotecarios</h3><p>Conoce opciones de financiamiento para dar el paso hacia tu nueva vivienda.</p><a href="#contacto">Más información →</a></article>
+        <article class="card"><div class="icon">▥</div><h3>Depósitos a plazo</h3><p>Explora alternativas para planificar tus ahorros durante un período determinado.</p><a href="#contacto">Solicitar orientación →</a></article>
+      </div>
+    </section>
+
+    <section class="about" id="nosotros"><div class="about-grid"><div><small style="color:var(--verde);font-weight:bold;letter-spacing:1px">QUIÉNES SOMOS</small><h2>Un banco cercano, moderno y comprometido contigo.</h2><p>Banco XX es una institución financiera ficticia creada para este proyecto académico. Nuestra propuesta se basa en ofrecer atención responsable, orientación clara y soluciones que ayuden a las personas a tomar mejores decisiones financieras.</p><div class="values"><div class="value">✓ Confianza</div><div class="value">✓ Responsabilidad</div><div class="value">✓ Innovación</div><div class="value">✓ Servicio</div></div></div><div class="feature"><h3>Nuestra misión, visión y valores</h3><p><strong>Misión:</strong> facilitar soluciones financieras accesibles y una atención de calidad.</p><p style="margin-top:12px"><strong>Visión:</strong> ser una entidad reconocida por su innovación, cercanía y compromiso con el desarrollo.</p><p style="margin-top:12px"><strong>Valores:</strong> honestidad, respeto, transparencia y responsabilidad.</p></div></div></section>
+
+    <section class="container" id="servicios"><div class="section-title"><small>Estamos para ayudarte</small><h2>Servicios bancarios</h2><p>Accede a información y orientación para realizar tus gestiones de manera más cómoda.</p></div><div class="services">
+      <article class="service"><div class="icon">⇄</div><div><h3>Transferencias</h3><p>Conoce cómo enviar dinero entre cuentas propias o a otros beneficiarios.</p></div></article>
+      <article class="service"><div class="icon">▣</div><div><h3>Pago de servicios</h3><p>Infórmate sobre opciones para organizar el pago de facturas y compromisos.</p></div></article>
+      <article class="service"><div class="icon">⌖</div><div><h3>Oficinas y cajeros</h3><p>Consulta los canales disponibles para recibir asistencia presencial.</p></div></article>
+      <article class="service"><div class="icon">◷</div><div><h3>Atención al cliente</h3><p>Recibe orientación sobre productos, solicitudes y preguntas frecuentes.</p></div></article>
+    </div></section>
+
+    <section class="container" id="banca"><div class="online"><div><small style="color:#c7ead7;font-weight:bold;letter-spacing:1px">BANCA DIGITAL</small><h2 style="font-size:32px;margin-top:8px">Tus finanzas, más cerca de ti.</h2><p>En una plataforma bancaria real, el acceso en línea permite consultar productos y realizar operaciones de forma segura. Este formulario es únicamente una demostración visual y no procesa datos ni inicia sesión.</p><a href="#contacto" class="btn btn-light">Solicitar orientación</a></div><div class="loginbox"><h3>Acceso de demostración</h3><form id="demoLogin"><label for="usuario">Usuario de prueba</label><input id="usuario" type="text" placeholder="Escribe un usuario de ejemplo" autocomplete="off"><label for="clave">Contraseña de prueba</label><input id="clave" type="password" placeholder="No uses tu contraseña real" autocomplete="off"><button class="btn" type="submit">Probar acceso</button><p class="notice">No introduzcas información bancaria real. Este sitio no guarda ni envía datos.</p></form></div></div></section>
+
+    <section class="contact" id="contacto"><div class="container"><div class="section-title"><small>Estamos en contacto</small><h2>¿Cómo podemos ayudarte?</h2><p>Envíanos una consulta de ejemplo o utiliza los datos ficticios de contacto del proyecto.</p></div><div class="contact-grid"><div class="contact-info"><h3>Información de contacto</h3><p>☎ (809) 555-0100</p><p>✉ contacto@bancoxx.example</p><p>⌖ Santo Domingo, República Dominicana</p><p>◷ Lunes a viernes: 8:00 a. m. – 5:00 p. m.</p><p class="notice">Los datos de contacto anteriores son ficticios y se incluyen únicamente con fines educativos.</p></div><form class="contact-form" id="contactForm"><h3>Formulario de consulta</h3><label for="nombre">Nombre</label><input id="nombre" required placeholder="Tu nombre"><label for="correo">Correo electrónico</label><input id="correo" type="email" required placeholder="nombre@correo.com"><label for="mensaje">Mensaje</label><textarea id="mensaje" required placeholder="Escribe tu consulta"></textarea><button class="btn" style="background:var(--verde);color:white;margin-top:14px" type="submit">Enviar consulta de prueba</button></form></div></div></section>
+  </main>
+  <footer><div class="footer-inner"><div><strong style="font-size:22px;color:white">BANCO XX</strong><p>Tu banco, tu futuro.</p></div><div><strong>Enlaces</strong><p><a href="#productos">Productos</a> · <a href="#servicios">Servicios</a> · <a href="#contacto">Contacto</a></p></div><div><p>© 2026 Banco XX — Proyecto académico.</p><p>Institución ficticia. No ofrece servicios financieros reales.</p></div></div></footer>
+
+  <script>
+    const menuBtn = document.getElementById('menuBtn');
+    const menu = document.getElementById('menu');
+    menuBtn.addEventListener('click', () => {
+      const abierto = menu.classList.toggle('open');
+      menuBtn.setAttribute('aria-expanded', abierto);
+      menuBtn.textContent = abierto ? '×' : '☰';
+    });
+    document.querySelectorAll('#menu a').forEach(enlace => enlace.addEventListener('click', () => {
+      menu.classList.remove('open'); menuBtn.setAttribute('aria-expanded','false'); menuBtn.textContent='☰';
+    }));
+    document.getElementById('demoLogin').addEventListener('submit', e => {
+      e.preventDefault(); alert('Esta es una demostración académica. El acceso bancario no está habilitado.');
+    });
+    document.getElementById('contactForm').addEventListener('submit', e => {
+      e.preventDefault(); alert('Consulta de prueba recibida visualmente. Este formulario no envía información a ningún servidor.'); e.target.reset();
+    });
+  </script>
+</body>
+</html>
